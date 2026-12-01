@@ -13,45 +13,22 @@ A multi-sensor SLAM pipeline for a differential-drive robot equipped with wheel 
 
 For implementation details and results, see `Report.pdf`.
 
-## Pipeline
-
-| Task | Script | Description | Required outputs |
-|------|--------|-------------|------------------|
-| 1 | `Scripts/Task/Task1.py` | Dead-reckoning odometry (Encoder + IMU) | — |
-| 2 | `Scripts/Task/Task2.py` | LiDAR scan matching (odometry init + ICP) | — |
-| 3.1 | `Scripts/Task/Task3_1.py` | 2D occupancy-grid mapping | `scan_matching.npz` |
-| 3.2 | `Scripts/Task/Task3_2.py` | Kinect-colored texture map | `scan_matching.npz` |
-| 4 | `Scripts/Task/Task4.py` | Pose-graph SLAM + loop closure (GTSAM) | — |
-
-Suggested order: **Task1 → Task2 → Task3_1 / Task3_2 → Task4**.  
-Task3 depends on `Output/scan_matching.npz` from Task2.
-
 ## Demo
 
-### Trajectory
+### Trajectory and Mapping
 #### Dataset 20
-
-| Odometry | Odometry+Lidar |
-| --- | --- |
-| ![](Pics/traj.png) | ![](Pics/20_traj.png) |
-| Loop closure + pose graph optimization | |
-| ![](Pics/traj%201.png) | |
 
 | Odometry+Lidar | Loop closure + pose graph optimization |
 | --- | --- |
+| ![](Pics/20_traj.png) | ![](Pics/traj%201.png) |
 | ![](Pics/20_map.png) | ![](Pics/map.png) |
 | ![](Pics/colored_map.png) | ![](Pics/colored_map%2B.png) |
 
 #### Dataset 21
 
-| Odometry | Odometry+Lidar |
-| --- | --- |
-| ![](Pics/traj_task1.png) | ![](Pics/traj_task2.png) |
-| Loop closure + pose graph optimization | |
-| ![](Pics/traj_final.png) | |
-
 | Odometry+Lidar | Loop closure + pose graph optimization |
 | --- | --- |
+| ![](Pics/traj_task2.png) | ![](Pics/traj_final.png) |
 | ![](Pics/map-.png) | ![](Pics/map%2B.png) |
 | ![](Pics/colored_map-.png) | ![](Pics/colored_map%2B%201.png) |
 
@@ -101,6 +78,19 @@ Faulure Cases
 | ![](Pics/map%201.png) | ![](Pics/3170%20vs%203800.png) |
 
 When robot met 2 parallel wall, it may recognize flipped orientation, and the localization may shift either.
+
+## Pipeline
+
+| Task | Script | Description | Required outputs |
+|------|--------|-------------|------------------|
+| 1 | `Scripts/Task/Task1.py` | Dead-reckoning odometry (Encoder + IMU) | — |
+| 2 | `Scripts/Task/Task2.py` | LiDAR scan matching (odometry init + ICP) | — |
+| 3.1 | `Scripts/Task/Task3_1.py` | 2D occupancy-grid mapping | `scan_matching.npz` |
+| 3.2 | `Scripts/Task/Task3_2.py` | Kinect-colored texture map | `scan_matching.npz` |
+| 4 | `Scripts/Task/Task4.py` | Pose-graph SLAM + loop closure (GTSAM) | — |
+
+Suggested order: **Task1 → Task2 → Task3_1 / Task3_2 → Task4**.  
+Task3 depends on `Output/scan_matching.npz` from Task2.
 
 ## Project Structure
 

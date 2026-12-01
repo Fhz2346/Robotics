@@ -2,6 +2,24 @@
 
 This project is part of ECE 276A: Sensing & Estimation in Robotics. It estimates device orientation from IMU accelerometer and gyroscope measurements, compares results with Vicon reference data, and includes tools for visualization and camera panorama generation.
 
+## Demo
+
+### Orientation Tracking
+
+| Dataset 1 | Dataset 3 | Dataset 5 |
+|---|---|---|
+| ![OrtTrack dataset 1](Output/OrtTrack/1.png) | ![OrtTrack dataset 3](Output/OrtTrack/3.png) | ![OrtTrack dataset 5](Output/OrtTrack/5.png) |
+
+| Dataset 6 | Dataset 7 | Dataset 9 |
+|---|---|---|
+| ![OrtTrack dataset 6](Output/OrtTrack/6.png) | ![OrtTrack dataset 7](Output/OrtTrack/7.png) | ![OrtTrack dataset 9](Output/OrtTrack/9.png) |
+
+### Panorama
+
+| Dataset 1 | Dataset 8 | Dataset 10 |
+|---|---|---|
+| ![Panorama dataset 1](Output/Panorama/1/panorama_video1.gif) | ![Panorama dataset 8](Output/Panorama/8/panorama_video8.gif) | ![Panorama dataset 10](Output/Panorama/10/panorama_video10.gif) |
+
 ## Project Structure
 
 ```text
@@ -21,23 +39,6 @@ This project is part of ECE 276A: Sensing & Estimation in Robotics. It estimates
 └── Output/              # Generated images, videos, and intermediate results
 ```
 
-## Demo
-
-### OrtTrack
-
-| Dataset 1 | Dataset 3 | Dataset 5 |
-|---|---|---|
-| ![OrtTrack dataset 1](Output/OrtTrack/1.png) | ![OrtTrack dataset 3](Output/OrtTrack/3.png) | ![OrtTrack dataset 5](Output/OrtTrack/5.png) |
-
-| Dataset 6 | Dataset 7 | Dataset 9 |
-|---|---|---|
-| ![OrtTrack dataset 6](Output/OrtTrack/6.png) | ![OrtTrack dataset 7](Output/OrtTrack/7.png) | ![OrtTrack dataset 9](Output/OrtTrack/9.png) |
-
-### Panorama
-
-| Dataset 1 | Dataset 8 | Dataset 10 |
-|---|---|---|
-| ![Panorama dataset 1](Output/Panorama/1/panorama_video1.gif) | ![Panorama dataset 8](Output/Panorama/8/panorama_video8.gif) | ![Panorama dataset 10](Output/Panorama/10/panorama_video10.gif) |
 ## Requirements
 
 Python 3.9 or later is recommended. Install the required packages with:

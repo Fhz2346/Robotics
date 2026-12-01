@@ -14,21 +14,6 @@ for more information, please refer to `Report.pdf`
 | 4 | Object-oriented SLAM (`Robot` / `OdometryEKF` / `MappingEKF`) | `Scripts/Task/Task4.py` |
 
 ## Result
-### Landmark Filter
-<img src="Pics/landmark_counts.png" width="500" alt="landmark counts">
-
-I pick the most observed 500 landmarks to do Visual Inertial SLAM.
-### Stereo Camera
-<img src="Pics/Reconstructed points in camera frame.png" width="400" alt="Reconstructed points in camera frame">
-
-| Marked Left | Marked Right |
-| --- | --- |
-| <img src="Pics/Marked img left, t=1000.png" width="300" alt="Marked img left"> | <img src="Pics/Marked img right, t=1000.png" width="300" alt="Marked img right"> |
-| Reprojected Left | Reprojected Right |
-| <img src="Pics/Reprojected img left, t=1000.png" width="300" alt="Reprojected img left"> | <img src="Pics/Reprojected img right, t=1000.png" width="300" alt="Reprojected img right"> |
-
-To make sure I did a correct job in reconstructing, I visualize 3D points in camera frame and reproject it into camera frame. I drop some points if it is to close or too far from camera.
-Reconstructed marks match pretty well with the original marks, which means I did a good job in reconstructing.
 ### Visual Inertial SLAM
 Dataset 00
 
@@ -47,6 +32,22 @@ Dataset 01
 | <img src="Pics/Task1 1.png" width="300" alt="Task1 dataset 01"> | <img src="Pics/Task2 1.png" width="300" alt="Task2 dataset 01"> |
 | Task3 with 500 landmarks | |
 | <img src="Pics/Task3.png" width="300" alt="Task3 dataset 01"> | |
+
+### Landmark Filter
+<img src="Pics/landmark_counts.png" width="500" alt="landmark counts">
+
+I pick the most observed 500 landmarks to do Visual Inertial SLAM.
+### Stereo Camera
+<img src="Pics/Reconstructed points in camera frame.png" width="400" alt="Reconstructed points in camera frame">
+
+| Marked Left | Marked Right |
+| --- | --- |
+| <img src="Pics/Marked img left, t=1000.png" width="300" alt="Marked img left"> | <img src="Pics/Marked img right, t=1000.png" width="300" alt="Marked img right"> |
+| Reprojected Left | Reprojected Right |
+| <img src="Pics/Reprojected img left, t=1000.png" width="300" alt="Reprojected img left"> | <img src="Pics/Reprojected img right, t=1000.png" width="300" alt="Reprojected img right"> |
+
+To make sure I did a correct job in reconstructing, I visualize 3D points in camera frame and reproject it into camera frame. I drop some points if it is to close or too far from camera.
+Reconstructed marks match pretty well with the original marks, which means I did a good job in reconstructing.
 
 ## Dependencies
 
