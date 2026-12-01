@@ -19,14 +19,9 @@ Tasks: `transfer_cube`, `insertion`.
 ---
 ## Demo
 
-### CNNMLP
-
-![CNNMLP transfer_cube rollout](output/gifs/transfer_cube_CNNMLP_rollout000.gif)
-
-### ACT
-
-![ACT transfer_cube rollout](output/gifs/transfer_cube_ACT_rollout000.gif)
-
+| CNNMLP | ACT |
+| :---: | :---: |
+| ![CNNMLP rollout](output/gifs/transfer_cube_CNNMLP_rollout000.gif) | ![ACT rollout](output/gifs/transfer_cube_ACT_rollout000.gif) |
 ## Pipeline
 
 ```text

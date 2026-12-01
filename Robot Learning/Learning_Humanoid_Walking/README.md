@@ -35,7 +35,7 @@ See [`Install/requirements.txt`](Install/requirements.txt) for pinned packages (
 
 ### Path setup
 
-[`src/Pathes.py`](src/Pathes.py) hardcodes the workspace root. Change it to your clone:
+[`src/Pathes.py`](Robotics/Robot%20Learning/Learning_Humanoid_Walking/src/Pathes.py) hardcodes the workspace root. Change it to your clone:
 
 ```python
 wsf = Path(r"E:\ProjectLocal\Robotics\Learning_Humanoid_Walking")  # Windows
