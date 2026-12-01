@@ -9,26 +9,6 @@ This project studies configuration-space analysis and RRT* motion planning for a
 
 Angles are represented internally in radians. The first joint is periodic, while the second joint is limited to `±0.97π`. Edge validity is checked by sampling points along each edge.
 
-## Project structure
-
-```text
-.
-├── asset/                  # Robot URDF files
-├── output/
-│   ├── task1/              # Configuration-space results and plots
-│   └── task2/              # Paths, summary, overview plot, and segment GIFs
-├── scripts/
-│   ├── task1/main.py       # Task 1 entry point
-│   ├── task1/plot.py
-│   ├── task2/main.py       # Task 2 entry point
-│   └── task2/plot.py
-└── src/
-    ├── RRTStar.py          # RRT* planner
-    ├── path_utils.py       # Path densification and smoothing utilities
-    ├── aspace.py           # Periodic joint-angle space utilities
-    └── init_task/          # Robot, obstacle, and space definitions
-```
-
 ## Demo
 
 ### Configuration space
@@ -48,6 +28,26 @@ Angles are represented internally in radians. The first joint is periodic, while
 #### Waypoint 2 to 3
 
 ![Animation from waypoint 2 to waypoint 3](output/task2/segment/02_to_03.gif)
+
+## Project structure
+
+```text
+.
+├── asset/                  # Robot URDF files
+├── output/
+│   ├── task1/              # Configuration-space results and plots
+│   └── task2/              # Paths, summary, overview plot, and segment GIFs
+├── scripts/
+│   ├── task1/main.py       # Task 1 entry point
+│   ├── task1/plot.py
+│   ├── task2/main.py       # Task 2 entry point
+│   └── task2/plot.py
+└── src/
+    ├── RRTStar.py          # RRT* planner
+    ├── path_utils.py       # Path densification and smoothing utilities
+    ├── aspace.py           # Periodic joint-angle space utilities
+    └── init_task/          # Robot, obstacle, and space definitions
+```
 
 ## Requirements
 

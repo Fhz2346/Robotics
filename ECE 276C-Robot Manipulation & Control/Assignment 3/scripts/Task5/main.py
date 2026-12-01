@@ -3,6 +3,16 @@ from robot.pybullet import *
 from control import *
 from save import save_outputs
 
+TARGETS = np.array(
+    [
+        [0.2, 0.2, 0.2],
+        [0.1, 0.2, 0.2],
+        [0.1, -0.2, 0.2],
+        [0.2, -0.2, 0.2],
+        [0.2, 0.2, 0.2],
+    ],
+    dtype=float,
+)
 
 def run_simulation(targets, cfg):
     records = []
@@ -94,17 +104,6 @@ def run_simulation(targets, cfg):
             segment_start_time = t
 
     return records, animation_frames, target_events, reached
-
-TARGETS = np.array(
-    [
-        [0.2, 0.2, 0.2],
-        [0.1, 0.2, 0.2],
-        [0.1, -0.2, 0.2],
-        [0.2, -0.2, 0.2],
-        [0.2, 0.2, 0.2],
-    ],
-    dtype=float,
-)
 
 if __name__ == "__main__":
     cfg = OmegaConf.load(P.cfg_dir / "task5.yaml")

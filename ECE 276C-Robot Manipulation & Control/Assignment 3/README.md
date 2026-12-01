@@ -2,28 +2,7 @@
 
 Code and deliverables for the **Dynamics and Force Control** assignment. The project models a 3-DOF, three-link robot, derives its rigid-body dynamics with SymPy, and simulates gravity compensation and Cartesian stiffness control with PyBullet.
 
-## Project structure
-
-```text
-asset/                  Robot URDF models, with and without the payload
-config/                 Robot, Task 4, and Task 5 configuration
-src/Pathes.py           Project paths used by the scripts
-src/robot/sympy/        Symbolic kinematics and Euler-Lagrange dynamics
-src/robot/pybullet/     PyBullet model, state helpers, and simulation setup
-scripts/Task2.py        Prints dynamics for the three requested states
-scripts/Task4/          Static gravity-compensation simulations
-scripts/Task5/          Cartesian stiffness-control simulation and plots
-scripts/visualize_robot_frames.py
-output/                 Generated figures, animations, and saved results
-```
 ## Demo
-### Frames
-| Joint frames | Link frames |
-|:---:|:---:|
-| <img src="output/frames/joint_frames.png" alt="Robot joint frames" width="500"> | <img src="output/frames/link_frames.png" alt="Robot link frames" width="500"> |
-
-The demonstrations below use the **analytical** controller/results only.
-
 ### Task 4 - Static hold
 
 <table>
@@ -57,6 +36,28 @@ The demonstrations below use the **analytical** controller/results only.
 </td>
 </tr>
 </table>
+
+### Frames
+| Joint frames | Link frames |
+|:---:|:---:|
+| <img src="output/frames/joint_frames.png" alt="Robot joint frames" width="500"> | <img src="output/frames/link_frames.png" alt="Robot link frames" width="500"> |
+
+The demonstrations below use the **analytical** controller/results only.
+
+## Project structure
+
+```text
+asset/                  Robot URDF models, with and without the payload
+config/                 Robot, Task 4, and Task 5 configuration
+src/Pathes.py           Project paths used by the scripts
+src/robot/sympy/        Symbolic kinematics and Euler-Lagrange dynamics
+src/robot/pybullet/     PyBullet model, state helpers, and simulation setup
+scripts/Task2.py        Prints dynamics for the three requested states
+scripts/Task4/          Static gravity-compensation simulations
+scripts/Task5/          Cartesian stiffness-control simulation and plots
+scripts/visualize_robot_frames.py
+output/                 Generated figures, animations, and saved results
+```
 
 ## Robot model
 

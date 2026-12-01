@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<robot name="ground_plane">
+	<!-- Static slab whose top surface is exactly at z = 0. -->
+	<link name="ground">
+		<visual>
+			<origin xyz="0 0 -0.01" rpy="0 0 0" />
+			<geometry><box size="2 2 0.02" /></geometry>
+			<material name="ground_gray">
+				<color rgba="0.72 0.76 0.80 1" />
+			</material>
+		</visual>
+		<collision>
+			<origin xyz="0 0 -0.01" rpy="0 0 0" />
+			<geometry><box size="2 2 0.02" /></geometry>
+		</collision>
+	</link>
+</robot>
