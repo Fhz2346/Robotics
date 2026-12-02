@@ -18,17 +18,12 @@ class CartesianForceController:
         self.acc_des = acc
 
     def control(self, mass, pos, vel, gain_scale=None):
-        if pos.shape != (3,) or vel.shape != (3,):
-            raise ValueError("position and velocity must be 3D vectors")
-
-        position_feedback = self.kp * (self.pos_des - pos)
-        velocity_feedback = self.kd * (self.vel_des - vel)
+        pos_feedback = self.kp * (self.pos_des - pos)
+        vel_feedback = self.kd * (self.vel_des - vel)
         if gain_scale is not None:
-            position_feedback = gain_scale @ position_feedback
-            velocity_feedback = gain_scale @ velocity_feedback
-        force = mass * (self.acc_des - gravity)
-        force += position_feedback
-        force += velocity_feedback
+            pos_feedback = gain_scale @ pos_feedback
+            vel_feedback = gain_scale @ vel_feedback
+        force = mass * (self.acc_des - gravity) + pos_feedback + vel_feedback
 
         force_norm = float(np.linalg.norm(force))
         if force_norm > self.max_force:

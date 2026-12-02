@@ -20,4 +20,8 @@ class TorqueActuator:
         self.applied_torque += self.alpha * (commanded_torque - self.applied_torque)
         set_torque(self.applied_torque)
 
+    def reset(self):
+        self.applied_torque.fill(0.0)
+
+
 actuator = TorqueActuator(time_constant=0.05)

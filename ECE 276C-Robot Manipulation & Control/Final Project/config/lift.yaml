@@ -7,9 +7,7 @@ controller:
   scheduler:
     enabled: false
     reference_mass: 3.0
-    filter_time: 0.15
-    min_scale: 0.30
-    max_scale: 2.0
+    scale_range: [0.30, 2.0]
 
 task:
   name: lift point payload of unknown mass

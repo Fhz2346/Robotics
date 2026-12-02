@@ -1,7 +1,7 @@
 import argparse
 import csv
 import math
-
+from run import simulate
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -9,7 +9,6 @@ import numpy as np
 from omegaconf import OmegaConf
 
 from init_task import client_id, p
-from baseline import run_simulation
 from Pathes import P
 
 
@@ -43,14 +42,14 @@ def summarize(logs, mass, mode, target, trajectory_duration):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--masses", type=float, nargs=3, default=(1, 3, 5),
-                        metavar="KG", help="three positive payload masses (default: 1 3 5)")
+    parser.add_argument("--masses", type=float, nargs=3, default=(0.1, 1, 10),
+                        metavar="KG", help="three positive payload masses (default: 0.1 1 10)")
     masses = tuple(parser.parse_args().masses)
     if any(not math.isfinite(mass) or mass <= 0 for mass in masses):
         parser.error("all payload masses must be finite and positive")
 
-    cfg = OmegaConf.load(P.cfg_dir / "baseline.yaml")
-    suffix = "" if masses == (1, 3, 5) else "_" + "_".join(map(str, masses))
+    cfg = OmegaConf.load(P.cfg_dir / "lift.yaml")
+    suffix = "" if masses == (0.1, 1, 10) else "_" + "_".join(map(str, masses))
     out_dir = P.out_dir / f"compare{suffix}"
     out_dir.mkdir(parents=True, exist_ok=True)
     state = p.saveState(physicsClientId=client_id)
@@ -63,7 +62,7 @@ def main():
             for enabled, mode in ((False, "fixed"), (True, "scheduled")):
                 p.restoreState(stateId=state, physicsClientId=client_id)
                 cfg.controller.scheduler.enabled = enabled
-                logs, _, plant_mass = run_simulation(cfg)
+                logs, _, plant_mass = simulate(cfg)
                 time = [sample["time"] for sample in logs]
                 height = np.array([sample["p"][2] for sample in logs])
                 desired = np.array([sample["p_desired"][2] for sample in logs])
@@ -93,6 +92,7 @@ def main():
         for mode, heights in heights_by_mode.items():
             spread = 1000 * np.sqrt(np.mean(np.var(heights, axis=0)))
             print(f"{mode}: RMS height spread across payloads {spread:.2f} mm")
+        print(f"Saved response.png and metrics.csv to {out_dir}")
     finally:
         plt.close(fig)
         p.disconnect(physicsClientId=client_id)
