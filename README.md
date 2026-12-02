@@ -12,6 +12,7 @@
 - [2 Motion Planning](<ECE 276C-Robot Manipulation & Control/Assignment 2/>)
 - [3 Dynamics and Force Control](<ECE 276C-Robot Manipulation & Control/Assignment 3/>)
 - [4 Visual Servoing](<ECE 276C-Robot Manipulation & Control/Assignment 4/>)
+- [5 Lifting Unknown Payloads with Online Mass Estimation and Model-Based Gain Scheduling](<ECE 276C-Robot Manipulation & Control/Final Project/>)
 
 ## Robot Learning
 
