@@ -61,7 +61,7 @@ def save_visualizations(logs: list[dict], frames: list[dict], true_mass: float, 
         return out_dir
     fig = plt.figure(figsize=(8, 6), constrained_layout=True)
     ax = fig.add_subplot(111, projection="3d")
-    ax.set_title("Three-link payload lift")
+    ax.set_title("Three-link payload lift with mass estimation")
     ax.set_xlabel("X (m)")
     ax.set_ylabel("Y (m)")
     ax.set_zlabel("Z (m)")

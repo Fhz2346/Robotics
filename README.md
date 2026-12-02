@@ -8,7 +8,7 @@
 
 ## ECE 276C — Robot Manipulation & Control
 
-- [1 Robot Kinematics and Simple Control](<ECE 276C-Robot Manipulation & Control/Assignment 1/>)
+<!-- - [1 Robot Kinematics and Simple Control](<ECE 276C-Robot Manipulation & Control/Assignment 1/>) -->
 - [2 Motion Planning](<ECE 276C-Robot Manipulation & Control/Assignment 2/>)
 - [3 Dynamics and Force Control](<ECE 276C-Robot Manipulation & Control/Assignment 3/>)
 - [4 Visual Servoing](<ECE 276C-Robot Manipulation & Control/Assignment 4/>)
