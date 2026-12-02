@@ -6,13 +6,14 @@ This project simulates a fixed-base, three-joint robot lifting a payload in PyBu
 
 ### Baseline lift
 
-The traces show the end-effector response, mass estimate, commanded/measured forces, and actuator torque. The animation shows the robot lifting the payload.
+The traces show the end-effector response, mass estimate, commanded/measured forces, and actuator torque.
 
 <div align="center">
   <img src="output/baseline/controller_traces.png" alt="Baseline controller traces" width="48%">
   <img src="output/baseline/robot_lift.gif" alt="Baseline lift animation" width="48%">
 </div>
 
+the result is pretty good, response is quickly, mass estimation is accurate and there is no overshoot
 ### Fixed gains versus gain scheduling
 
 The comparison plot shows the height response and tracking error for the tested payload masses. The full metrics are available in [`metrics.csv`](output/compare/metrics.csv).
@@ -20,6 +21,9 @@ The comparison plot shows the height response and tracking error for the tested 
 <div align="center">
   <img src="output/compare/response.png" alt="Fixed versus scheduled gain comparison" width="75%">
 </div>
+fixed gain did a good job in 1kg because it was originally designed for 3 kg, but it crash in 0.1 kg and has significant overshoot in 10 kg
+
+scheduled gain did a good job in all three settings but it did not outperform fixed gain in 1 kg
 
 ## Features
 
